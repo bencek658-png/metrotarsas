@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metró Verseny – Budapest Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="metro-m">M</div>
+    <span>Metró Verseny</span>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul id="navMenu">
+    <li><a href="#jatekszabalyok">Szabályok</a></li>
+    <li><a href="#kerdesek">Kérdések</a></li>
+    <li><a href="#doboz">A Doboz</a></li>
+    <li><a href="#demo">Kipróbálom</a></li>
+  </ul>
+</nav>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTop" class="back-to-top" aria-label="Vissza a tetejére">↑</button>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="budapest-badge">Budapest Edition · 2026</div>
+
+  <h1>
+    <div class="line1">METRÓ</div>
+    <div class="line2">VERSENY</div>
+  </h1>
+
+  <p class="hero-sub">A csapatok versengenek a metróba felszálló utasokért. Oldd meg a kérdéseket, nyerj vagonokat, és a legtöbb utast szállító csapat győz!</p>
+
+  <div class="track-wrap">
+    <div class="track">
+      <div class="track-train">
+        <div class="train-window"></div>
+        <span class="train-label">START</span>
+      </div>
+      <div class="track-cells" id="trackCells"></div>
+    </div>
+  </div>
+
+  <div class="speed-control">
+    <label for="speedSlider">Metró sebesség</label>
+    <input type="range" id="speedSlider" class="custom-slider" min="20" max="150" value="60">
+  </div>
+
+  <div class="hero-btns">
+    <a href="#demo" class="btn-primary">Kipróbálom ingyen</a>
+    <a href="#jatekszabalyok" class="btn-ghost">Hogyan játsszuk?</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val">2–4</div>
+      <div class="stat-label">Csapat</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">20'</div>
+      <div class="stat-label">Játékidő</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">10+</div>
+      <div class="stat-label">Éves kortól</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">192</div>
+      <div class="stat-label">Kérdés</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<section id="jatekszabalyok" class="section-top-padding">
+  <div class="section-label">Játékszabályok</div>
+  <h2>Hogyan <span>játsszuk?</span></h2>
+  <p class="section-intro">Egyszerű szabályok, izgalmas csapatverseny – ennyi kell egy nagyszerű játékestéhez a barátokkal vagy a családdal.</p>
+
+  <div class="steps">
+    <div class="step-card reveal" data-delay="0">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎴</div>
+      <div class="step-title">Húzz egy kártyát</div>
+      <div class="step-desc">A soron következő csapat húz egy kérdéskártyát a pakliból. A kártyán 1-től 6 pontig terjedő nehézségű kérdések találhatók.</div>
+    </div>
+    <div class="step-card reveal" data-delay="0.1">
+      <div class="step-num">02</div>
+      <div class="step-icon">🧠</div>
+      <div class="step-title">Válaszolj helyesen</div>
+      <div class="step-desc">A csapat kiválasztja, melyik nehézségű kérdést akarja megválaszolni. Minél nehezebb, annál több pont jár – de annál nagyobb a kockázat is!</div>
+    </div>
+    <div class="step-card reveal" data-delay="0.2">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚇</div>
+      <div class="step-title">Szerezz vagonokat</div>
+      <div class="step-desc">Helyes válasz esetén a csapat annyi vagonnal (utassal) halad előre a pályán, amennyi pontot ért a kérdés. A legtöbb vagonnal rendelkező csapat nyer!</div>
+    </div>
+  </div>
+</section>
+
+<!-- WAGONS -->
+<section class="section-no-top-padding">
+  <div class="divider"></div>
+  <br><br>
+  <div class="section-label">Pontrendszer</div>
+  <h2>Nehézségi <span>szintek</span></h2>
+
+  <div class="wagons-row">
+    <div class="wagon reveal">
+      <div class="wagon-num" style="color:#4fc3f7">1</div>
+      <div class="wagon-label">Könnyű</div>
+      <div class="wagon-bar" style="background:#4fc3f7"></div>
+    </div>
+    <div class="wagon reveal" data-delay="0.07">
+      <div class="wagon-num" style="color:#81c784">2</div>
+      <div class="wagon-label">Alap</div>
+      <div class="wagon-bar" style="background:#81c784"></div>
+    </div>
+    <div class="wagon reveal" data-delay="0.14">
+      <div class="wagon-num" style="color:#aed581">3</div>
+      <div class="wagon-label">Közepes</div>
+      <div class="wagon-bar" style="background:#aed581"></div>
+    </div>
+    <div class="wagon reveal" data-delay="0.21">
+      <div class="wagon-num" style="color:#ffb74d">4</div>
+      <div class="wagon-label">Nehéz</div>
+      <div class="wagon-bar" style="background:#ffb74d"></div>
+    </div>
+    <div class="wagon reveal" data-delay="0.28">
+      <div class="wagon-num" style="color:#ff8a65">5</div>
+      <div class="wagon-label">Expert</div>
+      <div class="wagon-bar" style="background:#ff8a65"></div>
+    </div>
+    <div class="wagon reveal" data-delay="0.35">
+      <div class="wagon-num" style="color:#e57373">6</div>
+      <div class="wagon-label">Mester</div>
+      <div class="wagon-bar" style="background:#e57373"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="kerdesek" class="section-small-top-padding">
+  <div class="divider"></div>
+  <br><br>
+  <div class="section-label">Kérdéskategóriák</div>
+  <h2>8 téma, <span>végtelen izgalom</span></h2>
+
+  <div class="categories">
+    <div class="cat-card reveal">
+      <div class="cat-icon">🌌</div>
+      <div class="cat-name">Csillagászat</div>
+      <div class="cat-desc">Kozmológia és bolygórendszerek</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.05">
+      <div class="cat-icon">🗺️</div>
+      <div class="cat-name">Geopolitika</div>
+      <div class="cat-desc">Világföldrajz és határok</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.1">
+      <div class="cat-icon">🧬</div>
+      <div class="cat-name">Mikrobiológia</div>
+      <div class="cat-desc">Genetika és sejtek világa</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.15">
+      <div class="cat-icon">🔐</div>
+      <div class="cat-name">Informatika</div>
+      <div class="cat-desc">Kriptográfia és technológia</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.2">
+      <div class="cat-icon">⚔️</div>
+      <div class="cat-name">Történelem</div>
+      <div class="cat-desc">Ókori és középkori világ</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.25">
+      <div class="cat-icon">⚛️</div>
+      <div class="cat-name">Kvantumfizika</div>
+      <div class="cat-desc">Fizika és kémia alapjai</div>
+    </div>
+    <div class="cat-card reveal" data-delay="0.3">
+      <div class="cat-icon">🎼</div>
+      <div class="cat-name">Zene & Művészet</div>
+      <div class="cat-desc">Klasszikus zene, képzőművészet</div>
+    </div>
+    <div class="cat-card reveal" style="transition-delay:.35s">
+      <div class="cat-icon">🧠</div>
+      <div class="cat-name">Pszichológia</div>
+      <div class="cat-desc">Elme, viselkedés és filozófia</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="latvanyvilag">
+  <div class="divider"></div>
+  <br><br>
+  <div class="section-label">Látványvilág</div>
+  <h2>A játék <span>elemei</span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="vonat.png" alt="Metró kocsi">
+      <p>Egyedi Metró Vagonok</p>
+    </div>
+    <div class="gallery-item reveal" data-delay="0.1">
+      <img src="tabla.png" alt="Játéktábla">
+      <p>Budapest Hálózati Tábla</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOX CONTENTS -->
+<section id="doboz">
+  <div class="divider"></div>
+  <br>
+  <div class="section-label">A Doboz Tartalma</div>
+  <h2>Minden benne <span>van</span></h2>
+
+  <div class="contents-grid">
+    <div class="box-visual reveal">
+      <div class="box-subtitle-display">BUDAPEST EDITION</div>
+      <div class="box-title-display">METRÓ<br>VERSENY</div>
+      <div class="mini-track">
+        <div style="font-size:20px">🚇</div>
+        <div class="mini-cell">2</div>
+        <div class="mini-cell">3</div>
+        <div class="mini-cell">7</div>
+        <div class="mini-cell">1</div>
+        <div class="mini-cell">4</div>
+        <div class="mini-cell">2</div>
+        <div class="mini-cell mini-cell-accent">M</div>
+      </div>
+    </div>
+
+    <ul class="contents-list reveal" data-delay="0.15">
+      <li><span>🎴</span> Kérdéskártyák <span class="count">192 db</span></li>
+      <li><span>🚇</span> Vagon jelzők <span class="count">4×12 db</span></li>
+      <li><span>🗺️</span> Pályatáblák <span class="count">2 db</span></li>
+      <li><span>📜</span> Játékszabály füzet <span class="count">1 db</span></li>
+      <li><span>⏱️</span> Homokóra <span class="count">1 db</span></li>
+      <li><span>📦</span> Tároló doboz <span class="count">Budapest stílus</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="section-small-top-padding">
+  <div class="divider"></div>
+  <br>
+  <div class="demo-section reveal" id="gameArea">
+    <div id="gameSetup">
+      <div class="section-label">Online Játék</div>
+      <h2 class="game-heading">Indítsd el a <span>versenyt!</span></h2>
+      <p class="game-subtext">Válasszátok ki, hány csapat indul a budapesti metróhálózaton.</p>
+      <div class="game-btn-group">
+        <button class="btn-primary btn-start" data-players="2">2 Csapat</button>
+        <button class="btn-primary btn-start" data-players="3">3 Csapat</button>
+        <button class="btn-primary btn-start" data-players="4">4 Csapat</button>
+      </div>
+    </div>
+
+    <div id="gameActive" class="hidden">
+      <div class="q-nav team-header" id="teamIndicators">
+        <!-- Ide jönnek a csapat jelzők -->
+      </div>
+      
+      <div class="question-card centered-card" id="questionCard">
+        <div id="difficultySelector" class="difficulty-box">
+          <p class="difficulty-label">VÁLASSZATOK NEHÉZSÉGET:</p>
+          <div class="diff-btn-group" id="diffBtns">
+            <!-- Gombok JS-ből -->
+          </div>
+        </div>
+
+        <div id="questionContent" class="hidden">
+      <div class="q-cat" id="qCat"></div>
+      <div class="q-points" id="qPoints"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-answer" id="qAnswer"></div>
+          <div class="action-btn-group" id="actionBtns">
+            <button class="reveal-btn" id="revealBtn">Válasz ellenőrzése 👁️</button>
+            <div id="scoringBtns" class="scoring-group hidden">
+              <button class="reveal-btn btn-success" id="btnCorrect">Helyes ✅</button>
+              <button class="reveal-btn btn-danger" id="btnWrong">Helytelen ❌</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">METRÓ VERSENY</div>
+  <div class="footer-copy">© 2026 Metró Verseny – Budapest Edition. Minden jog fenntartva. Készült Magyarországon.</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
